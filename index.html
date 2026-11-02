@@ -1,17 +1,6 @@
 <!doctype html>
 <html lang="es-AR">
 <head>
-
- <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8620Z8BEFG"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-8620Z8BEFG');
-</script>
-  
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chekeo · Chequeá antes de aceptar un cheque</title>
@@ -24,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"> 
+<script src="/cookies.js" defer></script>
 </head>
 <body>
 
@@ -345,7 +335,9 @@
         <a href="#planes">Planes</a>
         <a href="#preguntas">Preguntas</a>
         <a href="mailto:empresas@chekeo.com.ar">Contacto</a>
-        <a href="/terminos-y-privacidad">Términos y condiciones - Políticas de privacidad</a>
+        <a href="#cookies" data-cookie-settings>Preferencias de cookies</a>
+        <a href="/terminos-y-privacidad#terminos">Términos y condiciones</a>
+        <a href="/terminos-y-privacidad#privacidad">Política de privacidad</a>
       </nav>
     </div>
     <p class="legal">Chekeo no es una entidad financiera ni garantiza el cobro de cheques. La información proviene de fuentes públicas del BCRA y de ARCA y puede tener demoras respecto de lo que informan las entidades. © <span id="yr">2026</span> Chekeo.</p>
@@ -358,17 +350,47 @@
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
   document.getElementById('yr').textContent=new Date().getFullYear();
 
-  // Enlaces internos sin # en la URL
-  document.addEventListener('click', function(e){
-    var a=e.target.closest('a[href^="#"]');
-    if(!a) return;
-    var target=document.getElementById(a.getAttribute('href').slice(1));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function goTo(id){
+    var target=document.getElementById(id);
     if(!target) return;
-    e.preventDefault();
-    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
     target.setAttribute('tabindex','-1');
     target.focus({preventScroll:true});
+  }
+
+  // Enlaces internos sin # en la URL
+  document.addEventListener('click', function(e){
+    var a=e.target.closest('a[href]');
+    if(!a) return;
+    if(e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var href=a.getAttribute('href');
+
+    // Sección de esta misma página (#seccion)
+    if(href.charAt(0)==='#'){
+      var id=href.slice(1);
+      if(!document.getElementById(id)) return;
+      e.preventDefault();
+      goTo(id);
+      return;
+    }
+
+    // Sección de otra página (/pagina#seccion): navega a /pagina y allá se abre la sección, sin # en la URL
+    var m=href.match(/^(\/[^#]*)#(.+)$/);
+    if(m){
+      try{ sessionStorage.setItem('chekeo-goto', m[2]); }catch(err){ return; }
+      e.preventDefault();
+      window.location.href=m[1];
+    }
+  });
+
+  // Si venís de la página de términos con una sección elegida, la abre
+  window.addEventListener('load', function(){
+    try{
+      var pending=sessionStorage.getItem('chekeo-goto');
+      if(pending){ sessionStorage.removeItem('chekeo-goto'); goTo(pending); }
+    }catch(err){}
   });
 
   // Si alguien entra con un # en la URL, lo limpia
