@@ -164,7 +164,7 @@
           <h2>Términos y condiciones</h2>
         </div>
 
-        <section class="tos-sec" id="prestador">
+       <section class="tos-sec" id="prestador">
           <h3><span class="n">01</span>Quién presta el servicio</h3>
           <p>Chekeo es un servicio de información crediticia prestado por <strong>Natalia Soledad Ontiveros Ruiz</strong>, DNI 31.394.258, CUIT 27-31394258-4, con domicilio en España 1685, Piso 1, Depto. A, San Miguel de Tucumán, provincia de Tucumán (CP 4000), en adelante “Chekeo”, “nosotros” o “el Responsable”.</p>
           <p>Chekeo es una marca en trámite de registro ante el Instituto Nacional de la Propiedad Industrial (INPI), Clase 36, Acta N° 4073554.</p>
@@ -265,6 +265,7 @@
             <li><svg aria-hidden="true"><use href="#tick"/></svg><span><strong>Historial de consultas del usuario</strong>: un resumen (CUIT consultado, semáforo de riesgo, cantidad de cheques rechazados, fecha) por cada consulta realizada, para alimentar la pantalla “Historial” de la app.</span></li>
             <li><svg aria-hidden="true"><use href="#tick"/></svg><span><strong>Datos de “Mis cheques”</strong> (disponible para usuarios con plan Chekeo Pro o Pro+): si el usuario elige registrar un cheque que tiene en cartera, se guardan los datos que él mismo carga sobre ese cheque y sobre quien lo firmó (el “librador”): CUIT y nombre del librador, número de cheque, banco emisor, fechas de emisión y cobro, monto, estado (en cartera/endosado/cobrado/rechazado) y, si corresponde, a quién fue endosado. A diferencia de una consulta puntual, esta información queda guardada mientras el usuario no la elimine, para que pueda hacer un seguimiento de los cheques que tiene pendientes de cobro. Finalidad: permitir al usuario llevar un registro propio de sus cheques en cartera, y prestar el servicio de vigilancia automática descripto a continuación.</span></li>
             <li><svg aria-hidden="true"><use href="#tick"/></svg><span><strong>Vigilancia automática de la situación del librador</strong>: mientras un cheque figure “en cartera”, Chekeo vuelve a consultar automáticamente, una vez por día, la situación crediticia del librador y si el cheque fue denunciado como robado o extraviado, usando las mismas fuentes públicas del BCRA ya descriptas. Si la situación empeora, o si el cheque pasa a figurar denunciado, se le envía al usuario un email de alerta. Finalidad: avisarle al usuario si cambia la situación de un cheque que ya tiene en cartera, sin que tenga que volver a consultarlo a mano.</span></li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg><span><strong>Foto del cheque para autocompletar el CUIT (OCR)</strong>: si el usuario elige sacar una foto del cheque en vez de escribir el CUIT a mano, esa foto se envía a <strong>Google Cloud Vision</strong> para detectar el texto y extraer el CUIT automáticamente. Antes de enviarla, la app le muestra al usuario un aviso explícito pidiéndole que confirme, nombrando a Google Cloud Vision como destinatario. La foto se usa únicamente para esa lectura del texto; Chekeo no la guarda, y no queda almacenada una vez procesada. Finalidad: autocompletar el CUIT a partir de la foto, para no tener que escribirlo a mano.</span></li>
           </ul>
           <p>La consulta gratuita de “Cheque denunciado” no requiere cuenta ni CUIT, y no queda asociada a ningún usuario.</p>
         </section>
@@ -281,6 +282,7 @@
             <li><svg aria-hidden="true"><use href="#tick"/></svg><span><strong>Render</strong> (proveedor de hosting/infraestructura técnica): aloja el backend y la base de datos de Chekeo.</span></li>
             <li><svg aria-hidden="true"><use href="#tick"/></svg><span><strong>Mercado Pago</strong>: procesa los pagos de las suscripciones a los planes pagos.</span></li>
             <li><svg aria-hidden="true"><use href="#tick"/></svg><span><strong>Resend</strong> (proveedor de envío de emails): utilizado para enviar los emails de verificación de cuenta, los recordatorios de cheques próximos a vencer y las alertas de cambio de situación del librador en “Mis cheques”.</span></li>
+            <li><svg aria-hidden="true"><use href="#tick"/></svg><span><strong>Google Cloud Vision</strong> (servicio de lectura de imágenes de Google): recibe la foto del cheque únicamente cuando el usuario elige usar la función de cámara para autocompletar el CUIT, y solo después de que el usuario confirma un aviso explícito dentro de la app. Google procesa la imagen para detectar el texto; Chekeo no almacena la foto de forma permanente.</span></li>
           </ul>
         </section>
 
@@ -323,7 +325,7 @@
 
         <section class="tos-sec contact" id="contacto">
           <svg class="contact-arc" viewBox="0 0 200 200" aria-hidden="true"><use href="#iso"/></svg>
-          <h3><span class="n">22</span>Contacto</h3>
+          <h3><span class="n">23</span>Contacto</h3>
           <p>Ante cualquier consulta sobre estos Términos y Condiciones o esta Política de Privacidad, podés escribirnos.</p>
           <a class="btn btn-white" href="mailto:soporte@chekeo.com.ar">soporte@chekeo.com.ar</a>
         </section>
