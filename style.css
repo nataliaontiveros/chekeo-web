@@ -234,3 +234,16 @@ footer{background:var(--night); color:var(--on-dark-muted); padding-block:48px; 
 .foot a{color:var(--on-dark-muted); text-decoration:none}
 .foot a:hover{color:#FFFFFF}
 .legal{margin-top:28px; padding-top:22px; border-top:1px solid rgba(255,255,255,.1); font-size:.8rem; max-width:95ch}
+/* Descarga de la app */
+.hero-note a{color:#FFFFFF; font-weight:700}
+.stores{margin-top:36px; display:flex; flex-direction:column; align-items:center; gap:12px}
+.stores-label{font-size:.85rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:rgba(255,255,255,.78)}
+.stores-row{display:flex; flex-wrap:wrap; justify-content:center; gap:12px}
+.store{display:inline-flex; align-items:center; gap:10px; padding:10px 20px 10px 16px; border-radius:var(--r); background:#10132B; color:#FFFFFF; text-decoration:none; border:1px solid rgba(255,255,255,.25); transition:transform .2s ease, border-color .2s ease}
+.store:hover{transform:translateY(-2px); border-color:#FFFFFF}
+.store svg{width:26px; height:26px; flex:none}
+.store span{display:flex; flex-direction:column; text-align:left; font:700 1.05rem/1.15 var(--f-body)}
+.store small{font-size:.7rem; font-weight:500; opacity:.8}
+.store-soon{opacity:.55; cursor:default}
+.store-soon:hover{transform:none; border-color:rgba(255,255,255,.25)}
+@media (max-width:520px){ .stores-row{flex-direction:column; width:100%} .store{justify-content:center} }
